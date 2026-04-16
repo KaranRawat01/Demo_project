@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.calculator {
+  width: 340px;
+  background: #000;
+  border-radius: 24px;
+  padding: 16px;
+  user-select: none;
+}
+
+/* ── Display ── */
+
+.display {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 12px 12px 12px;
+  overflow: hidden;
+}
+
+.display-text {
+  color: #fff;
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -2px;
+  transition: font-size 0.15s ease;
+  white-space: nowrap;
+  text-align: right;
+  width: 100%;
+}
+
+.display-text.shrink-1 { font-size: 64px; }
+.display-text.shrink-2 { font-size: 52px; }
+.display-text.shrink-3 { font-size: 42px; }
+
+/* ── Button Grid ── */
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ── Base Button ── */
+
+.btn {
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  font-size: 28px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  filter: brightness(1.4);
+}
+
+/* ── Number Buttons ── */
+
+.btn.num {
+  background: #333;
+  color: #fff;
+}
+
+/* ── Zero Button (spans 2 columns) ── */
+
+.btn.zero {
+  grid-column: span 2;
+  border-radius: 36px;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* ── Function Buttons (AC, +/−, %) ── */
+
+.btn.fn {
+  background: #a5a5a5;
+  color: #000;
+}
+
+/* ── Operator Buttons ── */
+
+.btn.op {
+  background: #ff9f0a;
+  color: #fff;
+  font-size: 32px;
+}
+
+.btn.op.active {
+  background: #fff;
+  color: #ff9f0a;
+}
